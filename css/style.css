@@ -1,0 +1,198 @@
+@font-face { font-family: Lexend; src: url(../fonts/lexend-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Red Hat Mono'; src: url(../fonts/red-hat-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
+
+/* Each flowchart symbol keeps one colour everywhere in the app */
+:root {
+  --ink: #182657;
+  --soft: #4a567f;
+  --page: #ffffff;
+  --field: #e4eeff;
+  --line: #b4c6ea;
+  --blue: #2447c6;
+  --decision: #ffc93c;
+  --io: #a5e6c8;
+  --process: #ffffff;
+  --token: #ee4b2b;
+  --good: #0b6b45;
+  --bad: #b3261e;
+  --mono: 'Red Hat Mono', ui-monospace, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.6 Lexend, 'Segoe UI', sans-serif; }
+.wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+main { padding-block: 2.5rem 5rem; }
+main:focus, h1:focus { outline: none; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.01em; margin: 2.5rem 0 0.6rem; }
+h3 { font-size: 1rem; font-weight: 600; margin: 0 0 0.4rem; }
+p { margin: 0 0 1rem; max-width: 65ch; }
+.lead { font-size: 1.1875rem; color: var(--soft); max-width: 52ch; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.narrow, .lesson { max-width: 44rem; margin-inline: auto; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem 1rem; z-index: 2; }
+.top { background: var(--ink); }
+.top-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 0.75rem; }
+.top a { color: #fff; text-decoration: none; }
+.top a:focus-visible { outline-color: var(--decision); }
+.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 650; }
+.top nav { display: flex; gap: 1.5rem; }
+.top nav a { padding: 0.4rem 0; border-bottom: 3px solid transparent; }
+.top nav a:hover, .top nav a[aria-current] { border-color: var(--decision); }
+
+.btn { display: inline-block; font: 600 1rem/1.2 Lexend, 'Segoe UI', sans-serif; color: #fff; background: var(--blue); border: 2px solid var(--blue); border-radius: 0.5rem; padding: 0.75rem 1.15rem; cursor: pointer; text-decoration: none; }
+.btn:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.plain { background: #fff; color: var(--blue); }
+.btn.danger { background: var(--bad); border-color: var(--bad); }
+.btn.small { min-width: 5rem; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.field input { font: inherit; color: inherit; width: 100%; padding: 0.65rem 0.8rem; border: 2px solid var(--ink); border-radius: 0.5rem; background: #fff; }
+.field input[type=number] { width: 7rem; }
+.hint { font-size: 0.9375rem; color: var(--soft); margin: 0.4rem 0 0; }
+.hint.error { color: var(--bad); min-height: 1.6em; }
+
+.pseudo { font: 500 1rem/1.7 var(--mono); background: var(--field); padding: 1rem 1.25rem; border-radius: 0.5rem; margin: 0 0 1rem; overflow-x: auto; }
+code { font-family: var(--mono); font-weight: 600; }
+
+/* Runner */
+.runner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: 2rem 3rem; align-items: start; margin-top: 1.5rem; }
+.runner-chart { background: var(--field); border-radius: 1rem; padding: 1rem; }
+.chart { display: block; width: 100%; height: auto; max-height: 44rem; }
+.chart text { font: 600 13.5px var(--mono); fill: var(--ink); }
+.chart .edge { fill: none; stroke: var(--ink); stroke-width: 2; }
+.chart .edge-label { font-size: 14px; font-weight: 700; }
+.shape { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.process .shape { fill: var(--process); }
+.io .shape { fill: var(--io); }
+.decision .shape { fill: var(--decision); }
+.terminal .shape { fill: var(--ink); }
+.chart .terminal text { fill: #fff; }
+.node.on .shape { stroke: var(--token); stroke-width: 5; }
+.token { fill: var(--token); stroke: #fff; stroke-width: 2.5; }
+.say { min-height: 4.5rem; margin-block: 1rem; padding-left: 1rem; border-left: 4px solid var(--token); }
+.say:empty { border-color: transparent; }
+.say p { margin: 0 0 0.5rem; }
+.say .controls { margin-block: 0.5rem; }
+.good { color: var(--good); font-weight: 600; }
+.bad { color: var(--bad); font-weight: 600; }
+.code { list-style: none; margin: 0 0 1.25rem; padding: 0.75rem 0; background: var(--field); border-radius: 0.5rem; font: 500 1rem/1.5 var(--mono); overflow-x: auto; }
+.code li { white-space: pre; padding: 0.2rem 1.25rem; }
+.code li.on { background: var(--ink); color: #fff; }
+.state { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.vars { margin: 0; }
+.vars div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; border-bottom: 1px solid var(--line); padding: 0.25rem 0; font-family: var(--mono); }
+.vars dd { margin: 0; font-weight: 700; }
+.out { margin: 0; font: 500 1rem/1.5 var(--mono); white-space: pre-wrap; min-height: 7.5rem; }
+.none, .out.none { color: var(--soft); font-family: inherit; }
+
+/* Home */
+.hero h1 { max-width: 16ch; font-size: clamp(2.25rem, 1.3rem + 4vw, 4.25rem); line-height: 1.05; }
+.route { margin-top: 3.5rem; }
+.route-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.75rem; }
+.stop { position: relative; display: block; padding: 1.1rem 1.2rem; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; }
+.stop strong { display: block; font-size: 1.25rem; }
+.stop span { font-size: 0.9375rem; }
+.stop.key { background: var(--decision); }
+.stop:hover { background: var(--field); }
+.stop:not(:last-child)::before { content: ''; position: absolute; left: calc(100% + 2px); top: 50%; width: 2.35rem; border-top: 2px solid var(--ink); }
+.stop:not(:last-child)::after { content: ''; position: absolute; left: calc(100% + 2.05rem); top: calc(50% - 5px); border: 6px solid transparent; border-left: 10px solid var(--ink); border-right: 0; }
+.again { margin-top: 1.25rem; color: var(--soft); }
+
+/* Learn */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.pair > * { min-width: 0; }
+.symbols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.symbols div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 0 1rem; align-content: start; }
+.symbols svg { grid-row: span 2; }
+.symbols dt { font-weight: 600; }
+.symbols dd { margin: 0; color: var(--soft); font-size: 0.9375rem; }
+.next { margin-top: 2.5rem; }
+
+/* Practice */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 1.75rem; border-bottom: 2px solid var(--line); margin-bottom: 1.5rem; }
+.tabs a { padding: 0.6rem 0; margin-bottom: -2px; border-bottom: 4px solid transparent; text-decoration: none; color: var(--soft); font-weight: 600; }
+.tabs a[aria-current] { color: var(--ink); border-color: var(--token); }
+.picker { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
+.picker a { display: block; padding: 0.45rem 0.85rem; border-radius: 0.5rem; text-decoration: none; background: var(--field); color: var(--ink); font-size: 0.9375rem; }
+.picker a[aria-current] { background: var(--ink); color: #fff; }
+.tick { font-weight: 600; color: var(--good); margin-left: 0.3rem; }
+a[aria-current] .tick { color: var(--io); }
+#activity > h2 { margin-top: 1.75rem; }
+.lines { list-style: none; margin: 0; padding: 0.6rem; background: var(--field); border-radius: 0.5rem; min-height: 21rem; }
+.lines li + li { margin-top: 0.4rem; }
+.lines li.none { padding: 0.6rem; }
+.lines button { width: 100%; text-align: left; white-space: pre-wrap; font: 500 1rem/1.4 var(--mono); color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 0.375rem; padding: 0.6rem 0.8rem; cursor: pointer; }
+.lines button:hover { border-color: var(--ink); }
+.symbol-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 1.25rem; }
+.symbol-choices button { font: 600 1rem/1.3 Lexend, 'Segoe UI', sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 0.5rem; padding: 1.1rem 0.5rem; cursor: pointer; }
+.symbol-choices span { display: block; margin-top: 0.5rem; }
+.count { color: var(--soft); margin-bottom: 0.5rem; }
+
+/* Quiz */
+progress { display: block; width: 100%; height: 0.6rem; border: 0; border-radius: 1rem; overflow: hidden; background: var(--field); margin-bottom: 1.75rem; accent-color: var(--blue); }
+progress::-webkit-progress-bar { background: var(--field); }
+progress::-webkit-progress-value { background: var(--blue); }
+progress::-moz-progress-bar { background: var(--blue); }
+.question { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2rem); }
+.options { display: grid; gap: 0.7rem; }
+.options.codes { grid-template-columns: 1fr 1fr; }
+.options button { font: 500 1.0625rem/1.4 Lexend, 'Segoe UI', sans-serif; color: var(--ink); text-align: left; white-space: pre-wrap; background: #fff; border: 2px solid var(--line); border-radius: 0.5rem; padding: 0.9rem 1.1rem; cursor: pointer; }
+.options.codes button { font: 500 0.9375rem/1.6 var(--mono); }
+.options button:hover:not(:disabled), .symbol-choices button:hover:not(:disabled) { border-color: var(--ink); }
+.options button:disabled, .symbol-choices button:disabled { cursor: default; }
+button.right { border-color: var(--good) !important; background: #dcf6e9; }
+button.right::after { content: 'Right answer'; }
+button.wrong { border-color: var(--bad) !important; background: #fde8e6; }
+button.wrong::after { content: 'Your answer'; }
+button.right::after, button.wrong::after { display: block; font: 600 0.875rem/1.4 Lexend, 'Segoe UI', sans-serif; margin-top: 0.3rem; }
+button.right::after { color: var(--good); }
+button.wrong::after { color: var(--bad); }
+.missed { list-style: none; padding: 0; }
+.missed li { border-top: 2px solid var(--line); padding-block: 1.25rem 0.5rem; }
+.missed li > p { margin-top: 0.5rem; color: var(--soft); }
+
+/* Leaderboard */
+table { width: 100%; border-collapse: collapse; margin-block: 1rem 1.5rem; }
+th, td { text-align: left; padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--soft); font-size: 0.9375rem; }
+td { font-variant-numeric: tabular-nums; }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.pc { color: var(--soft); margin-left: 0.4rem; }
+tbody tr:first-child { background: linear-gradient(var(--decision), var(--decision)) left / 6px 100% no-repeat; }
+td:first-child, th:first-child { padding-left: 1rem; width: 5rem; }
+
+@media (max-width: 52rem) {
+  /* on a phone, keep the flowchart next to the buttons and put the rest below it */
+  .runner { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .runner-side { display: contents; }
+  .runner-chart { order: 1; margin-bottom: 1.25rem; }
+  .runner .code { order: 2; }
+  .runner .state { order: 3; }
+  .route-flow { grid-template-columns: 1fr; gap: 2.25rem; }
+  .stop:not(:last-child)::before { left: 2rem; top: calc(100% + 2px); width: 0; height: 1.8rem; border-top: 0; border-left: 2px solid var(--ink); }
+  .stop:not(:last-child)::after { left: calc(2rem - 5px); top: calc(100% + 1.5rem); border: 6px solid transparent; border-top: 10px solid var(--ink); border-bottom: 0; }
+}
+@media (max-width: 40rem) {
+  .wrap { width: calc(100% - 2rem); }
+  main { padding-top: 1.75rem; }
+  .top nav { gap: 1.1rem; font-size: 0.9375rem; }
+  .pair, .symbols, .options.codes { grid-template-columns: minmax(0, 1fr); }
+  .symbol-choices { grid-template-columns: 1fr 1fr; }
+  .lines { min-height: 4rem; }
+  .tabs { flex-wrap: nowrap; gap: 1rem; }
+  .tabs a { flex: 1; font-size: 0.9375rem; line-height: 1.3; }
+  .date { display: none; }
+}
+@media (min-width: 60rem) {
+  /* lift the flowchart up beside the headline */
+  .simple .runner-chart { margin-top: -15rem; }
+  .hero .lead { max-width: 42ch; }
+  .hero h1 { max-width: 12ch; }
+}
